@@ -1,5 +1,5 @@
 """
-Step 1 (Figure 1) - 2/5
+Step 1 (Figure 1) - 2/6
 Join third-party Census income and education tables (tract level) onto the
 census block shapefile, computing the fractional share of each income /
 education category.

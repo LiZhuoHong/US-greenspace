@@ -1,5 +1,5 @@
 """
-Step 1 (Figure 1) - 1/5
+Step 1 (Figure 1) - 1/6
 Extract per-block greenspace metrics from the classified vegetation raster
 (result.tif / resultv2.tif).
 

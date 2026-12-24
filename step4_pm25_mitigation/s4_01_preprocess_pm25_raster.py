@@ -1,5 +1,5 @@
 """
-Step 4 (Figure 4) - 1/4
+Step 4 (Figure 5) - 1/5
 Prepare the PM2.5 raster: read the national GHAP monthly PM2.5 NetCDF and clip
 it to each city's bounding box, saving a per-city GeoTIFF.
 

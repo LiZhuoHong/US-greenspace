@@ -1,5 +1,5 @@
 """
-Step 1 (Figure 1) - 3/5
+Step 1 (Figure 1) - 3/6
 Convert the per-category income and education ratios (from the previous step)
 into a single continuous score per block.
 

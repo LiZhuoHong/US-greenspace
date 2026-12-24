@@ -1,5 +1,5 @@
 """
-Step 1 (Figure 1) - 4/5
+Step 1 (Figure 1) - 5/6
 Assign a historical HOLC redlining grade (A / B / C / D) to each census block.
 
 A block receives the grade of a redlining polygon when at least 50% of the
@@ -7,7 +7,7 @@ block's area is covered by that polygon. Blocks with no qualifying overlap keep
 a null grade (all blocks are retained in the output).
 
 Input per city : redlining/<...>_clipped.shp        (HOLC polygons with 'grade')
-                 Census2020/<...>_BLOCK-level-GE.shp (block-level greenspace data)
+                 Census2020/<...>_BLOCK-level-GE.shp (block exposure, from s1_04)
 Output per city: Census2020/<...>_BLOCK-level-GE-redline.shp
 
 NOTE: Edit the CONFIG path below before running.

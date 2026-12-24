@@ -1,5 +1,5 @@
 """
-Step 4 (Figure 4) - 3/4
+Step 4 (Figure 5) - 4/5
 Compute tract-level ecosystem-service capacity (PM2.5 mitigation potential,
 "Ecos_capa") from block-level greenspace composition and population.
 

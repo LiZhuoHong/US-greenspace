@@ -1,5 +1,5 @@
 """
-Step 4 (Figure 4) - 2/4
+Step 4 (Figure 5) - 3/5
 Compute block-level Resident PM2.5 Mitigation (RPM) from the vegetation pixel
 composition and per-type, per-city removal coefficients (betas).
 

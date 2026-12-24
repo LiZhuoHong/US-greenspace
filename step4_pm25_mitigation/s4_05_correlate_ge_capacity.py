@@ -1,5 +1,5 @@
 """
-Step 4 (Figure 4) - 4/4
+Step 4 (Figure 5) - 5/5
 For each city, correlate tract-level greenspace exposure (GE_all_tot) with
 tract-level ecosystem-service capacity (Ecos_capa) using Pearson's r.
 

@@ -59,7 +59,7 @@ The original data sources required to reproduce the analysis are:
 | PM2.5 mitigation | Resident-level PM2.5 mitigation (RPM) | Per-city removal coefficients applied to greenspace composition, population-weighted to residents. Scripts in `./step4_pm25_mitigation`. Corresponds to **Figure 5**. |
 | Cooling | Near-surface air temperature and cooling effect by grade | Per-city temperature / cooling rasters stratified by HOLC grade. Scripts in `./step5_cooling`. Corresponds to **Supplementary Fig. 10**. |
 
-* Please run `pip install -r requirements.txt` to install the Python dependencies before executing any Python file. Step 2 additionally requires **R** with the `data.table` package.
+* Please run `pip install -r requirements.txt` to install the Python dependencies before executing any Python file. Step 2 additionally requires **R** with the `data.table` package, and step 4 requires **R** with `brms`, `cmdstanr`, `dplyr` and `posterior`.
 * Before running, edit the `CONFIG` paths at the top of each Python file (or the path lines / environment variables in the R script) to point to your data.
 * Vegetation-class and growth-form definitions are shared across all steps (see the table above).
 
@@ -79,13 +79,17 @@ The code for extracting greenspace metrics from the 0.6-m map and computing popu
     ```bash
     python step1_greenspace_exposure/s1_03_compute_income_education_score.py
     ```
-4. Assign the HOLC redlining grade (A-D) to each block
+4. Compute population-weighted Residential Greenspace Exposure at the block and tract level (Methods, Eq. 4)
     ```bash
-    python step1_greenspace_exposure/s1_04_match_redlining_grade.py
+    python step1_greenspace_exposure/s1_04_compute_resident_greenspace_exposure.py
     ```
-5. Compute population-weighted Residential Greenspace Exposure
+5. Assign the HOLC redlining grade (A-D) to each block
     ```bash
-    python step1_greenspace_exposure/s1_05_compute_resident_greenspace_exposure.py
+    python step1_greenspace_exposure/s1_05_match_redlining_grade.py
+    ```
+6. Merge the graded block tables of all cities into one CSV (input of step 02)
+    ```bash
+    python step1_greenspace_exposure/s1_06_merge_block_tables.py
     ```
 * **Result**
 ```
@@ -93,9 +97,12 @@ step1_greenspace_exposure/
 └── (per city, under Census2020/)
     ├── <city>_census_stat.shp                     – block pixel counts per vegetation class
     ├── <city>_pop-race-inc-edu-score.shp          – blocks with income/education scores
-    ├── <city>_BLOCK-level-GE-redline.shp          – blocks with HOLC grade
-    └── <city>_block-level-GE-tract-level.shp      – RGE (GE_all_tot, GE_all_Tr/Sh/Gr, per-race GE)
+    ├── <city>_BLOCK-level-GE.shp / .csv           – block RGE (GE_all_tot, GE_all_Tr/Sh/Gr, per-race GE)
+    ├── <city>_TRACT-level-GE-redline2.shp / .csv  – tract RGE (Eq. 4) with HOLC grade
+    ├── <city>_BLOCK-level-GE-redline.shp          – block RGE with HOLC grade
+    └── ALL_cities_BLOCK-level-GE-redline.csv      – graded blocks of all cities (in the root folder)
 ```
+> `GE_all_*` of a block is its term in Eq. 4, `P_b * G_b / P_t`, with the population of the tract `P_t` in the denominator; the sum over the blocks of a tract is the tract exposure.
 
 ### 02 Greenspace disparity across redlining grades (Figure 2)
 The code for the inter-grade disparity statistics that drive Figure 2c.
@@ -156,28 +163,33 @@ The code for resident-level PM2.5 mitigation (RPM) from greenspace composition.
     ```bash
     python step4_pm25_mitigation/s4_01_preprocess_pm25_raster.py
     ```
-2. Compute block-level RPM from pixel composition and per-city removal coefficients
+2. Fit the Bayesian spatial regression of PM2.5 on the area of the eight greenspace types, city by city (requires R with `brms` and `cmdstanr`)
     ```bash
-    python step4_pm25_mitigation/s4_02_compute_block_rpm.py
+    Rscript step4_pm25_mitigation/s4_02_fit_city_bayes.R
     ```
-3. Compute tract-level ecosystem-service capacity
+3. Compute block-level RPM from pixel composition and per-city removal coefficients
     ```bash
-    python step4_pm25_mitigation/s4_03_compute_tract_capacity.py
+    python step4_pm25_mitigation/s4_03_compute_block_rpm.py
     ```
-4. Correlate greenspace exposure with mitigation capacity per city
+4. Compute tract-level ecosystem-service capacity
     ```bash
-    python step4_pm25_mitigation/s4_04_correlate_ge_capacity.py
+    python step4_pm25_mitigation/s4_04_compute_tract_capacity.py
+    ```
+5. Correlate greenspace exposure with mitigation capacity per city
+    ```bash
+    python step4_pm25_mitigation/s4_05_correlate_ge_capacity.py
     ```
 * **Result**
 ```
 step4_pm25_mitigation/
 └── result/
     ├── <city>_pm25.tif                  – summer PM2.5 clipped to the city
+    ├── betas_<city>.csv                 – posterior median, 95% credible interval, P(beta < 0) and Rhat per greenspace type
     ├── <city>_RPM_Block.shp             – block-level RPM
     ├── Tract_Level_Ecos_Capa_Results.csv – tract-level mitigation capacity
     └── City_Pearson_Correlation.csv     – per-city RGE vs capacity correlation
 ```
-> The per-city PM2.5 removal coefficients (beta) are estimated upstream with a Bayesian spatial regression (`brms`/Stan, not included in this package); `s4_02` applies those precomputed coefficients.
+> The per-city PM2.5 coefficients (beta) are estimated by `s4_02` with a Bayesian spatial regression (`brms`/Stan: four chains of 8,000 iterations with 4,000 warm-up, a reduced-rank Gaussian process on the grid coordinates); `s4_03` applies them.
 
 ### 05 Cooling / near-surface air temperature (Supplementary Fig. 10)
 The code for stratifying the cooling ecosystem service by HOLC grade.
@@ -204,3 +216,8 @@ step5_cooling/
 * Shapefile column names are truncated to 10 characters by the ESRI driver (e.g. `ASQOE002_ratio` -> `ASQOE002_r`, `row_pop_total` -> `row_pop_to`).
 * The block buffer file is named `*_15minbuffer.shp` but is generated with a 1-km radius (`buffer(1000)`), matching the paper's 1-km exposure window.
 * In `s1_05`, per-race GE columns use a tract-level denominator while `GE_all_*` use a city-level denominator.
+
+## Changes in the revision
+* `step1_greenspace_exposure/s1_04_compute_resident_greenspace_exposure.py` replaces the script uploaded first as `s1_05`. The earlier upload was a development version that divided the population-weighted sum by the population of the whole city. The script now in the repository is the one used for the paper: the sum over the blocks of a tract is divided by the population of that tract (Methods, Eq. 4). It also writes the tract table.
+* `step1_greenspace_exposure/s1_06_merge_block_tables.py` was added; it writes the table read by `step2_exposure_by_grade/s2_01_inter_grade_disparity.R`.
+* `step4_pm25_mitigation/s4_02_fit_city_bayes.R`, the Bayesian spatial regression behind the city-specific PM2.5 coefficients, was added. The later scripts of step 4 were renumbered.
