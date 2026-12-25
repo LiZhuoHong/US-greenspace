@@ -1,10 +1,10 @@
 """
 Step 4 (Figure 5) - 5/5
 For each city, correlate tract-level greenspace exposure (GE_all_tot) with
-tract-level ecosystem-service capacity (Ecos_capa) using Pearson's r.
+the tract-level index of step 4/5 (Ecos_capa) using Pearson's r.
 
-The per-city correlation and tract count feed the national maps of PM2.5
-mitigation in Figure 4.
+The per-city correlation and tract count feed the national maps of the PM2.5
+analysis.
 
 Input per city : <city>_tract_summary.shp   (needs GE_all_tot, Ecos_capa)
 Output         : City_Pearson_Correlation.csv  (City_Name, Pcorr, N_tract)

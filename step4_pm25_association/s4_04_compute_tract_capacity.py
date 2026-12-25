@@ -1,16 +1,16 @@
 """
 Step 4 (Figure 5) - 4/5
-Compute tract-level ecosystem-service capacity (PM2.5 mitigation potential,
-"Ecos_capa") from block-level greenspace composition and population.
+Compute the tract-level, population-weighted index (column "Ecos_capa") from
+block-level greenspace composition and population.
 
 Per block:
     Ecos_row = row_pop_total * ( sum_over_types( pixel_count[type] * coef[type] ) )
                               / pix_total
 
-The per-type coefficients (below) are the PM2.5 removal weights for each
+The per-type coefficients (below) are the PM2.5 regression coefficients of each
 vegetation class. Blocks are aggregated to tracts (Ecos_row summed), then divided
 by the tract total population (sum of race groups) and scaled by 100 to give a
-per-resident capacity.
+per-resident value.
 
 Input per city : Census2020/<...>_BLOCK-level-GE-redline2.csv
 Output         : Tract_Level_Ecos_Capa_Results.csv
@@ -36,7 +36,7 @@ U7L_COLS = [
     "U7L007_tot", "U7L008_tot", "U7L009_tot", "U7L010_tot",
 ]
 
-# per-type PM2.5 removal coefficients
+# per-type PM2.5 coefficients
 VEG_COEF = {
     "pix_2": 0.0057,
     "pix_4": 0.0356,

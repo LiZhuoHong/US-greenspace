@@ -1,7 +1,9 @@
 """
 Step 4 (Figure 5) - 3/5
-Compute block-level Resident PM2.5 Mitigation (RPM) from the vegetation pixel
-composition and per-type, per-city removal coefficients (betas).
+Compute the block-level greenspace-associated PM2.5 difference (GPD) from the
+vegetation pixel composition and the per-type, per-city regression coefficients
+(betas). The index was called RPM in the first submission, and the output files
+and columns keep that abbreviation.
 
     RPM_Block = sum_over_veg_types( pixel_count[type] * beta_per_km2[type] )
 

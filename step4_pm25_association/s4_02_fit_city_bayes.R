@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
 ###############################################################################
 # Step 4 (Figure 5) - 2/5
-# Bayesian spatial regression of summer-mean PM2.5 on the area of the eight
-# greenspace types, fitted separately for every city (Methods, "Resident-level
-# PM2.5 mitigation").
+# Bayesian spatial regression of the monthly-mean PM2.5 (August 2022) on the
+# area of the eight greenspace types, fitted separately for every city
+# (Methods, "Greenspace types and ambient PM2.5").
 #
 #   PM2.5_i = beta_0 + sum_g beta_g * A_{g,i} + f(s_i) + eps_i,   eps_i ~ N(0, sigma^2)
 #
