@@ -224,3 +224,4 @@ step5_cooling/
 * `step1_greenspace_exposure/s1_06_merge_block_tables.py` was added; it writes the table read by `step2_exposure_by_grade/s2_01_inter_grade_disparity.R`.
 * `step4_pm25_association/s4_02_fit_city_bayes.R`, the Bayesian spatial regression behind the city-specific PM2.5 coefficients, was added. The later scripts of step 4 were renumbered.
 * The folder of step 4 was renamed from `step4_pm25_mitigation` to `step4_pm25_association`, and `s4_03_compute_block_rpm.py` to `s4_03_compute_block_gpd.py`, in line with the revised text, which describes the coefficients as associations. The computations are unchanged.
+* `revision_analyses/pm25` was added. It holds the scripts of the PM2.5 analyses that are new in the revision (covariates, model comparison, comparison with ground measurements; Supplementary Note 8), with a README of its own.

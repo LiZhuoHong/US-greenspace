@@ -12,4 +12,5 @@ rasterstats
 openpyxl
 tqdm
 # Step 2 (Figure 2c) additionally requires R with the 'data.table' package.
-# Per-city PM2.5 beta estimation (upstream, not included here) uses R 'brms' / Stan.
+# Step 4 (s4_02) additionally requires R with 'brms', 'cmdstanr' and 'posterior'.
+# revision_analyses/pm25 additionally uses statsmodels, pyogrio, pyproj, netCDF4, pyarrow and Pillow.
