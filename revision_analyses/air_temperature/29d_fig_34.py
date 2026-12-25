@@ -48,7 +48,7 @@ a4.set(ylabel="Grade D − grade A,\nair temperature (°C)"); a4.text(0.36, 0.90
 tag(a4, "d")
 rho2, p2 = spearmanr(d.dtreecov, d.dcool); a5.axhline(0, color=INK2, lw=0.5); a5.axvline(0, color=INK2, lw=0.5)
 a5.scatter(d.dtreecov, d.dcool, s=17, color=C_TREE, edgecolor=INK2, linewidth=0.35, zorder=3)
-a5.set(xlabel="Grade D − grade A,\ntree cover of blocks (pp)", ylabel="Grade D − grade A,\nvegetation effect (°C)"); a5.text(0.30, 0.88, ("Spearman ρ = %.2f" % rho2).replace("-", "−"), transform=a5.transAxes, fontsize=5.5)
+a5.set(xlabel="Grade D − grade A,\ntree exposure (pp)", ylabel="Grade D − grade A,\nvegetation effect (°C)"); a5.text(0.30, 0.88, ("Spearman ρ = %.2f" % rho2).replace("-", "−"), transform=a5.transAxes, fontsize=5.5)
 tag(a5, "e")
 fig.savefig(EXP + "fig/R3_4_cooling_21cities.png", dpi=220); fig.savefig(EXP + "fig/R3_4_cooling_21cities.pdf")
 neg = d[d.cool_A < 0]
