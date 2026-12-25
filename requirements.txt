@@ -13,4 +13,4 @@ openpyxl
 tqdm
 # Step 2 (Figure 2c) additionally requires R with the 'data.table' package.
 # Step 4 (s4_02) additionally requires R with 'brms', 'cmdstanr' and 'posterior'.
-# revision_analyses/pm25 additionally uses statsmodels, pyogrio, pyproj, netCDF4, pyarrow and Pillow.
+# revision_analyses additionally uses pyproj; revision_analyses/pm25 also statsmodels, pyogrio, netCDF4, pyarrow and Pillow.

@@ -1,0 +1,7 @@
+# City-level tables behind Figs. 2c, 4 and 5
+
+| File | Figure | Content |
+|---|---|---|
+| `fig2c_inter_grade_disparity.csv` | Fig. 2c | Output of `step2_exposure_by_grade/s2_01_inter_grade_disparity.R`: for each city and greenspace form (tree, shrub, grass, all), the number of blocks in each HOLC grade, Kendall's tau-b between grade and exposure with its P value, Cliff's delta between grades A and D with the P value of the Mann-Whitney test, and the Benjamini-Hochberg adjusted P values. `status` is `ok` for the 187 cities with at least five blocks in every grade. |
+| `fig4_city_disparity_vectors.csv` | Fig. 4 | For each city, the number of census tracts and the angle (degrees) and length of the disparity vector in the education-income plane, for total greenspace (`GE_all_tot`), trees (`Tr`), shrubs (`Sh`) and grass (`Gr`). An angle between 0 and 90 is the Inc+/Edu+ pattern, above 90 Inc+/Edu-, below -90 Inc-/Edu-, and between -90 and 0 Inc-/Edu+. The fields are empty for three cities with fewer than ten tracts. |
+| `fig5_pm25_coefficients.csv` | Fig. 5 | Output of `step4_pm25_association/s4_02_fit_city_bayes.R`: for each city and greenspace type, the posterior median of the coefficient of the Bayesian spatial regression (per km2 of the type in a 1-km cell), its 95% credible interval, the posterior probability that it is negative, the share of cells without the type, and Rhat. A type is listed for a city only where it occurs. The values are on the stored scale of the PM2.5 product; multiply by 0.1 for µg m-3. |
