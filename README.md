@@ -2,7 +2,7 @@
 <!-- **Author: Zhuohong Li, Tate Commission, Xiaoguo Geng, Shaoyu Feng, Rongfei Su, Hanshi Chen, Zach Calhoun, David Carlson, and Tong Qiu** -->
 <!-- **Affiliation: Nicholas School of the Environment, Duke University** -->
 
-In this study, we present the first 0.6-m map of **eight greenspace functional types** across **212 U.S. city cores** covered by 1930s Home Owners' Loan Corporation (HOLC) residential security maps. Our sub-meter product resolves **16,903 km² (85.5%)** of urban vegetation missed by the conventional 30-m NLCD, and we use it to quantify **population-weighted Residential Greenspace Exposure (RGE)**. Linking RGE to historical redlining grades, contemporary income and education, and ambient **PM2.5** and **air temperature**, we show that greenspace disparity extends beyond amount to functional composition, with the largest and most persistent deficits in **trees**.
+In this study, we present a 0.6-m map of **eight greenspace functional types** across **212 U.S. city cores** covered by 1930s Home Owners' Loan Corporation (HOLC) residential security maps. Of the **18,458 km²** of vegetation in the map, **71%** lies in areas that the 30-m National Land Cover Database (NLCD) classifies as developed land, and we use the map to quantify **population-weighted Residential Greenspace Exposure (RGE)**. Linking RGE to historical redlining grades, contemporary income and education, and ambient **PM2.5** and **air temperature**, we show that greenspace disparity extends beyond amount to functional composition, with the largest and most persistent deficits in **trees**.
 
 <img src="F1-workflow.png" width="100%">
 
