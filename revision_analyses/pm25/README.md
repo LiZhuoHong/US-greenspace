@@ -1,6 +1,6 @@
 # Greenspace types and PM2.5: analyses added in the revision
 
-Scripts behind Supplementary Note 8, Supplementary Tables 16-24, Supplementary Fig. 30 and Extended Data Figs. 3 and 4. They start from the outputs of `step4_pm25_association` (the per-city tables of 1-km cells and the coefficients of Eq. 10) and add covariates, alternative models, and a comparison with PM2.5 measured on the ground.
+Scripts behind Supplementary Note 8, Supplementary Tables 16-24, Supplementary Fig. 30 and Extended Data Figs. 4 and 5. They start from the outputs of `step4_pm25_association` (the per-city tables of 1-km cells and the coefficients of Eq. 10) and add covariates, alternative models, and a comparison with PM2.5 measured on the ground.
 
 Paths are set in `config.py`, through environment variables or by editing the defaults. All PM2.5 values are in µg m⁻³ (the scale factor of 0.1 of the product is applied in `01_cells.py`).
 
@@ -21,7 +21,7 @@ Paths are set in `config.py`, through environment variables or by editing the de
 | `10_pooled.py` | Pooled model of all cells with city fixed effects (Supplementary Table 21). |
 | `11_index.py`, `11b_index_summary.py` | The index of Eq. 11 by HOLC grade with the coefficients of each model. |
 | `12_collect.py`, `15_numbers.py`, `17_tables.py` | Summary tables and the numbers quoted in the text. |
-| `13_fig_ground.py`, `14_fig_models.py`, `16_fig_maps.py` | Extended Data Fig. 3, Extended Data Fig. 4, Supplementary Fig. 30. |
+| `13_fig_ground.py`, `14_fig_models.py`, `16_fig_maps.py` | Extended Data Fig. 4, Extended Data Fig. 5, Supplementary Fig. 30. |
 
 `pm_model.py` holds the model of Eq. 10 (the same likelihood, priors and Gaussian-process approximation as the `brms` script of step 4, with a Gibbs sampler so that it can be fitted several thousand times), and `nature_style.py` the figure style. `03_covariates.py` and `07_models.py` take city names as in `cities.txt` and were run city by city on a cluster.
 

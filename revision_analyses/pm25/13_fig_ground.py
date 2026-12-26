@@ -1,4 +1,4 @@
-"""Figure: the PM2.5 product and the vegetation association against independent ground measurements (Extended Data Fig. 3).
+"""Figure: the PM2.5 product and the vegetation association against independent ground measurements (Extended Data Fig. 4).
 a product against EPA AQS monitors; b product against PurpleAir sensors (city medians); c Denver; d measured PM2.5 against tree cover
 within cities; e coefficient of tree cover from measurements and from the product, by buffer radius, without and with covariates.
 Los Angeles and Oakland are analysed separately (09b_ground_specs.py) and are drawn as open symbols in d."""

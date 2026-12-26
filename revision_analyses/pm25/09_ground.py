@@ -1,4 +1,4 @@
-"""Independent ground observations (Supplementary Note 8; Supplementary Table 23a; Extended Data Fig. 3a-c).
+"""Independent ground observations (Supplementary Note 8; Supplementary Table 23a; Extended Data Fig. 4a-c).
 (1) the PM2.5 product against EPA AQS monitors and PurpleAir sensors (units, scale factor, accuracy between and within cities);
 (2) how much of the variation among sensors within a city is shared within a 1-km cell, and the agreement of the sensors with nearby monitors.
 The table of monitors and sensors written here (out/ground_points.parquet) is the input of 09b_ground_specs.py.

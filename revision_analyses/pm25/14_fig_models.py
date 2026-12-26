@@ -1,5 +1,5 @@
 """Figure: what the spatial term, vegetation and the covariates account for, and how the vegetation coefficients change when the
-covariates are added (Extended Data Fig. 4).  Run 12_collect.py, 10_pooled.py and 11_index.py first."""
+covariates are added (Extended Data Fig. 5).  Run 12_collect.py, 10_pooled.py and 11_index.py first."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config
 import sys, os, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nature_style as ns
