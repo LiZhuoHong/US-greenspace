@@ -1,4 +1,4 @@
-# Overlooked Urban Vegetation Reveals Historically Rooted Disparities in Greenspace Types and Services across U.S. Cities
+# Unequal Greenspace Composition along Historical and Social Gradients in US Cities
 <!-- **Author: Zhuohong Li, Tate Commission, Xiaoguo Geng, Shaoyu Feng, Rongfei Su, Hanshi Chen, Zach Calhoun, David Carlson, and Tong Qiu** -->
 <!-- **Affiliation: Nicholas School of the Environment, Duke University** -->
 
