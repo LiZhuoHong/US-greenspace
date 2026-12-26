@@ -217,7 +217,6 @@ step5_cooling/
 ## Notes
 * Shapefile column names are truncated to 10 characters by the ESRI driver (e.g. `ASQOE002_ratio` -> `ASQOE002_r`, `row_pop_total` -> `row_pop_to`).
 * The block buffer file is named `*_15minbuffer.shp` but is generated with a 1-km radius (`buffer(1000)`), matching the paper's 1-km exposure window.
-* In `s1_05`, per-race GE columns use a tract-level denominator while `GE_all_*` use a city-level denominator.
 
 ## Changes in the revision
 * `step1_greenspace_exposure/s1_04_compute_resident_greenspace_exposure.py` replaces the script uploaded first as `s1_05`. The earlier upload was a development version that divided the population-weighted sum by the population of the whole city. The script now in the repository is the one used for the paper: the sum over the blocks of a tract is divided by the population of that tract (Methods, Eq. 4). It also writes the tract table.
