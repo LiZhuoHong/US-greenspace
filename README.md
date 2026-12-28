@@ -13,10 +13,10 @@ Our previous works:
 * [**Paraformer**](https://openaccess.thecvf.com/content/CVPR2024/papers/Li_Learning_without_Exact_Guidance_Updating_Large-scale_High-resolution_Land_Cover_Maps_CVPR_2024_paper.pdf): accepted by CVPR 2024 (highlight), weakly supervised framework for high-resolution mapping. [**Code**](https://github.com/LiZhuoHong/Paraformer/)
 * [**SinoLC-1**](https://essd.copernicus.org/articles/15/4749/2023/): accepted by ESSD 2023, the first 1-m resolution national-scale land-cover map of China. [**Data**](https://zenodo.org/record/7821068)
 
-This repository contains the complete protocol for reproducing the analysis pipeline behind the figures: (1) Residential Greenspace Exposure, (2) redlining-grade disparity, (3) income and education gradients, (4) greenspace types and PM2.5, and (5) cooling.
+This repository contains the complete protocol for reproducing the analysis pipeline behind the figures: (1) Residential Greenspace Exposure, (2) redlining-grade disparity, (3) income and education gradients, (4) greenspace types and PM2.5, and (5) air temperature.
 
 ## The sub-meter greenspace functional map
-### The complete map product and user guide are released at: [**Zenodo (accession to be updated)**](https://zenodo.org/)
+### The complete map product and user guide are deposited in **Figshare** (the DOI will be added upon publication)
 <img src="Mapping-result.jpg" width="90%">
 
 The product covers **212 U.S. city cores** and distinguishes eight greenspace functional types following the IGBP / FAO land-cover conventions:
@@ -57,7 +57,7 @@ The original data sources required to reproduce the analysis are:
 | Historical redlining disparity | Kendall's tau-b; Cliff's delta (A vs D) | Rank association between HOLC grade (A->D) and RGE per city and growth form, with Benjamini-Hochberg FDR. Scripts in `./step2_exposure_by_grade`. Corresponds to **Figure 2**. |
 | Socioeconomic gradients | RGE by income bracket and education interval, stratified by grade | Distribution of RGE across contemporary income and education within each HOLC grade. Scripts in `./step3_income_education_disparity`. Corresponds to **Figure 3** (and joint income-education patterns, **Figure 4**). |
 | Greenspace types and PM2.5 | Greenspace-associated PM2.5 difference (GPD) | Per-city regression coefficients of PM2.5 on the area of each greenspace type, applied to the greenspace composition around residents and population-weighted. Scripts in `./step4_pm25_association`. Corresponds to **Figure 5**. |
-| Cooling | Near-surface air temperature and cooling effect by grade | Per-city temperature / cooling rasters stratified by HOLC grade. Scripts in `./step5_cooling`. Corresponds to **Supplementary Fig. 10**. |
+| Air temperature | Predicted evening air temperature and temperature effect of greenspace by grade | Per-city rasters of predicted air temperature and of the temperature effect of greenspace, stratified by HOLC grade. Scripts in `./step5_cooling`. Corresponds to **Supplementary Note 7** and **Supplementary Fig. 10**. |
 
 * Please run `pip install -r requirements.txt` to install the Python dependencies before executing any Python file. Step 2 additionally requires **R** with the `data.table` package, and step 4 requires **R** with `brms`, `cmdstanr`, `dplyr` and `posterior`.
 * Before running, edit the `CONFIG` paths at the top of each Python file (or the path lines / environment variables in the R script) to point to your data.
@@ -193,11 +193,11 @@ step4_pm25_association/
 > The PM2.5 file stores the concentration with a scale factor of 0.1. `s4_01` to `s4_03` work on the stored values; the coefficients and the index reported in the paper are these values multiplied by 0.1 (µg m⁻³).
 > The index is called GPD in the paper. Output files and columns keep the abbreviations of the first submission (`RPM`, `Ecos_capa`).
 
-### 05 Cooling / near-surface air temperature (Supplementary Fig. 10)
-The code for stratifying the cooling ecosystem service by HOLC grade.
+### 05 Near-surface air temperature (Supplementary Note 7, Supplementary Fig. 10)
+The code for stratifying predicted air temperature and the temperature effect of greenspace by HOLC grade.
 * **To conduct the analysis, follow these steps:**
 
-1. Extract predicted-temperature and cooling-effect rasters per grade and plot
+1. Extract the rasters of predicted temperature and of the temperature effect of greenspace per grade and plot
     ```bash
     python step5_cooling/s5_01_cooling_temperature_by_grade.py --output ./step5_cooling/result
     ```
@@ -206,10 +206,10 @@ The code for stratifying the cooling ecosystem service by HOLC grade.
 step5_cooling/
 └── result/
     ├── <city>_violin_temperature.png    – predicted temperature by HOLC grade
-    ├── <city>_violin_cooling.png        – vegetation cooling effect by HOLC grade
+    ├── <city>_violin_cooling.png        – temperature effect of greenspace by HOLC grade
     └── ALL_CITIES_violin_*.png          – cross-city summaries
 ```
-> This step consumes the outputs of the near-surface air-temperature causal model (adapted from Calhoun et al. 2024). The model itself is implemented upstream and is not part of this package; its code is available at [**zcalhoun/causal-uhi**](https://github.com/zcalhoun/causal-uhi).
+> This step consumes the outputs of the near-surface air-temperature model (following Calhoun et al. 2024). The model itself is implemented upstream and is not part of this package; its code is available at [**zcalhoun/causal-uhi**](https://github.com/zcalhoun/causal-uhi).
 
 ## Supplementary analysis
 `./supplementary_population` contains scripts that tally the resident population within each HOLC grade (the ~55 million figure), supporting Supplementary Fig. 11 rather than a main figure.
