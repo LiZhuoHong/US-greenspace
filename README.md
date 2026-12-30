@@ -19,7 +19,7 @@ This repository contains the complete protocol for reproducing the analysis pipe
 ### The complete map product and user guide are deposited in **Figshare** (the DOI will be added upon publication)
 <img src="Mapping-result.jpg" width="90%">
 
-The product covers **212 U.S. city cores** and distinguishes eight greenspace functional types following the IGBP / FAO land-cover conventions:
+The product covers **212 U.S. city cores** and distinguishes eight greenspace functional types following the International Geosphere-Biosphere Programme (IGBP) classification system:
 
 | Pixel value | Code | Functional type |
 |:-----------:|:----:|:----------------|
