@@ -156,7 +156,7 @@ step3_income_education_disparity/
 > Education intervals approximate years of schooling: `[0,12]`, `(12,14]`, `(14,16]`, `(16,21]`.
 
 ### 04 Greenspace types and PM2.5 (Figure 5)
-The code for the coefficients of the greenspace types and for the greenspace-associated PM2.5 difference (GPD).
+The code for the coefficients of the greenspace types and for the greenspace-associated PM2.5 difference (GPD). Fig. 5 of the revised manuscript uses coefficients estimated together with 23 covariates; they are written by `revision_analyses/pm25/07_models.py` and listed in `figure_tables/fig5_pm25_coefficients_with_covariates.csv`. The steps below give the coefficients of Eq. 10 without the covariates.
 * **To conduct the analysis, follow these steps:**
 
 1. Clip the national 1-km PM2.5 product to each city bounding box
@@ -224,4 +224,4 @@ step5_cooling/
 * `step4_pm25_association/s4_02_fit_city_bayes.R`, the Bayesian spatial regression behind the city-specific PM2.5 coefficients, was added. The later scripts of step 4 were renumbered.
 * The folder of step 4 was renamed from `step4_pm25_mitigation` to `step4_pm25_association`, and `s4_03_compute_block_rpm.py` to `s4_03_compute_block_gpd.py`, in line with the revised text, which describes the coefficients as associations. The computations are unchanged.
 * `revision_analyses` was added. It holds the scripts of the analyses that are new in the revision, one folder per analysis, each with a README of its own: comparison with NLCD and other vegetation products (`nlcd_comparison`, `vegetation_products`; Supplementary Note 1), sensitivity to the buffer, the imagery dates and the vegetation types (`sensitivity`; Supplementary Notes 2-5), urban form (`urban_form`; Supplementary Note 6), air temperature (`air_temperature`; Supplementary Note 7), PM2.5 (`pm25`; Supplementary Note 8) and household-level exposure (`household_exposure`; Supplementary Note 9).
-* `figure_tables` was added. It holds the city-level tables plotted in Figs. 2c, 4 and 5.
+* `figure_tables` was added. It holds the city-level tables behind Figs. 2c, 4 and 5. For Fig. 5 it has the coefficients estimated with the covariates, which the revised figure uses, and those of Eq. 10 without them.
