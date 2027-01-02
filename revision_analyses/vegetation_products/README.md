@@ -1,6 +1,6 @@
 # Comparison with products that describe urban vegetation
 
-The map is compared, on the 30-m grid of `../nlcd_comparison`, with the Meta/WRI 1-m canopy height, the 10-m GLC_FCS10 classes, the enhanced urban tree canopy cover of Corro et al. (2025), and Sentinel-2 NDVI. The tables written here are also read by `../sensitivity` (Supplementary Notes 3-5; Supplementary Fig. 25).
+The map is compared, on the 30-m grid of `../nlcd_comparison`, with the Meta/WRI 1-m canopy height, the 10-m GLC_FCS10 classes, the enhanced urban tree canopy cover of Corro et al. (2025), and Sentinel-2 NDVI. The tables written here are also read by `../sensitivity` (Supplementary Notes 3-5; Supplementary Fig. 24).
 
 | Script | What it does |
 |---|---|

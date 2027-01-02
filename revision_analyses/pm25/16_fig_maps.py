@@ -1,5 +1,5 @@
-"""Figure: Denver as an example of the 1-km data behind the PM2.5 analysis: the product with the ground monitors on the same colour
-scale, tree cover, and four of the covariates (Supplementary Fig. 30)."""
+"""Figure: Denver as an example of the 1-km data behind the PM2.5 analysis: the product with the EPA monitors on the same colour
+scale, tree cover, and four of the covariates (the grid layers of Supplementary Fig. 29)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config
 import sys, os, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize, LinearSegmentedColormap
@@ -21,7 +21,7 @@ for ax, (col, title, unit, cmap, (v0, v1)), letter in zip(axs.ravel(), panels, '
     g = grid(col); v1 = v1 if v1 is not None else np.nanpercentile(g, 98); norm = Normalize(v0, v1); im = ax.imshow(g, extent=ext, cmap=cmap, norm=norm, interpolation='nearest', aspect=asp); ax.set_facecolor('#e6e6e6')
     if col == 'pm25':
         q = Q[(Q.lon_x > ext[0]) & (Q.lon_x < ext[1]) & (Q.lat_x > ext[2]) & (Q.lat_x < ext[3])]
-        for src, mk, s in (('pa', 'o', 11), ('aqs', 's', 26)): x = q[q.src == src]; ax.scatter(x.lon_x, x.lat_x, c=x.obs, cmap=cmap, norm=norm, marker=mk, s=s, edgecolor='black', lw=0.5, zorder=3, label={'pa': 'PurpleAir sensor (n = %d)' % len(x), 'aqs': 'EPA monitor (n = %d)' % len(x)}[src])
+        x = q[q.src == 'aqs']; ax.scatter(x.lon_x, x.lat_x, c=x.obs, cmap=cmap, norm=norm, marker='s', s=26, edgecolor='black', lw=0.5, zorder=3, label='EPA monitor (n = %d)' % len(x))
         ax.legend(frameon=True, framealpha=0.9, edgecolor='none', fontsize=5.5, loc='lower left', handletextpad=0.2, borderpad=0.3)
     if col == 'ind':
         t = T[(T.lon > ext[0]) & (T.lon < ext[1]) & (T.lat > ext[2]) & (T.lat < ext[3]) & (T.air > 0)]

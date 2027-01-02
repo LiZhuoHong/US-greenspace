@@ -1,4 +1,4 @@
-"""Pooled analysis of the household-level exposure (Supplementary Note 9; Supplementary Table 25)."""
+"""Pooled analysis of the household-level exposure (Supplementary Note 9; Supplementary Table 23)."""
 import os, sys; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _HERE); import config
 import glob, json, os, sys, warnings
 import numpy as np, pandas as pd

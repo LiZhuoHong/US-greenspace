@@ -1,4 +1,4 @@
-"""Supplementary Fig. 28: why higher exposure goes with lower income and education in a few cities (tables of 27b_urban_form.py)."""
+"""Supplementary Fig. 27: why higher exposure goes with lower income and education in a few cities (tables of 27b_urban_form.py)."""
 import os, sys; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _HERE); import config
 import sys, warnings
 import numpy as np, pandas as pd, geopandas as gpd

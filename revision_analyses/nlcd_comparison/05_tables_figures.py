@@ -133,75 +133,6 @@ H["tcc_km2"], H["tree_km2_tccvalid"] = s.tcc_km2, s.tree_km2_tccvalid
 H["perv_km2"] = s.perv_km2
 H["wc_tree_km2"], H["wc_shrub_km2"], H["wc_grass_km2"] = s.wc_tree_km2, s.wc_shrub_km2, s.wc_grass_km2
 
-# ---------- EnviroAtlas MULC (independent 1-m reference) ----------
-# MULC groups; agriculture (80) is kept apart because cropland is not a greenspace class in our legend
-MUL = {"non": [10, 20, 30], "tree": [40, 82, 91], "shrub": [52], "grass": [70, 92], "ag": [80]}
-mrows, conf_all = [], np.zeros((4, 5))
-for f in sorted(glob.glob(EXP + "out/mulc/*.npz")):
-    z = np.load(f)
-    base = os.path.basename(f)[:-4]
-    comm = base.split("__")[-1]; city = base[:-(len(comm) + 2)]
-    codes = list(z["mulc_codes"]); conf = z["conf"].astype(float)[:, 1:]            # ours(9) x mulc(10)
-    og = [[0], [1, 2, 3, 4, 5], [6, 7], [8]]
-    mg = [[codes.index(c) for c in MUL[k]] for k in ("non", "tree", "shrub", "grass", "ag")]
-    c5 = np.array([[conf[np.ix_(a, b)].sum() for b in mg] for a in og])
-    if c5.sum() < 1e6:
-        continue
-    ag_share = 100 * c5[:, 4].sum() / c5.sum()
-    c4 = c5[:, :4]; n = c4.sum()                     # agriculture pixels left out of the comparison
-    vv = c4[1:, 1:].sum(); ww = c4[1:3, 1:3].sum()
-    row = dict(city=city, community=comm, valid_km2=c5.sum() / 1e6, mulc_agriculture_pct=ag_share,
-               ours_veg_pct=100 * c4[1:].sum() / n, mulc_veg_pct=100 * c4[:, 1:].sum() / n,
-               ours_tree_pct=100 * c4[1].sum() / n, mulc_tree_pct=100 * c4[:, 1].sum() / n,
-               ours_shrub_pct=100 * c4[2].sum() / n, mulc_shrub_pct=100 * c4[:, 2].sum() / n,
-               ours_woody_pct=100 * c4[1:3].sum() / n, mulc_woody_pct=100 * c4[:, 1:3].sum() / n,
-               ours_grass_pct=100 * c4[3].sum() / n, mulc_grass_pct=100 * c4[:, 3].sum() / n,
-               veg_nonveg_agreement_pct=100 * (c4[0, 0] + vv) / n,
-               veg_users_acc=100 * vv / c4[1:].sum(), veg_producers_acc=100 * vv / c4[:, 1:].sum(),
-               woody_users_acc=100 * ww / c4[1:3].sum(), woody_producers_acc=100 * ww / c4[:, 1:3].sum(),
-               grass_users_acc=100 * c4[3, 3] / c4[3].sum(), grass_producers_acc=100 * c4[3, 3] / c4[:, 3].sum(),
-               n_km2=n / 1e6)
-    nv = z["nvalid"].astype(float); ok = nv >= 890
-    if ok.sum() > 500:
-        mw = sum(z["mulc_counts"][i].astype(float) for i in mg[1] + mg[2])[ok] / nv[ok]
-        mvg = sum(z["mulc_counts"][i].astype(float) for i in mg[1] + mg[2] + mg[3])[ok] / nv[ok]
-        ow = z["our_counts"][:7].astype(float).sum(0)[ok] / nv[ok]
-        ov = z["our_counts"].astype(float).sum(0)[ok] / nv[ok]
-        row.update(r30_woody=np.corrcoef(mw, ow)[0, 1], r30_veg=np.corrcoef(mvg, ov)[0, 1],
-                   rmse30_woody=100 * np.sqrt(np.mean((mw - ow) ** 2)), rmse30_veg=100 * np.sqrt(np.mean((mvg - ov) ** 2)))
-    mrows.append(row); conf_all += c5
-mul = pd.DataFrame(mrows)
-if len(mul):
-    mul.to_csv(T + "table_enviroatlas_by_city.csv", index=False)
-    c4 = conf_all[:, :4]; n = c4.sum(); vv = c4[1:, 1:].sum(); ww = c4[1:3, 1:3].sum()
-    H["mulc"] = dict(n_cities=int(len(mul)), n_communities=int(mul.community.nunique()), valid_km2=float(conf_all.sum() / 1e6),
-                     agriculture_pct=float(100 * conf_all[:, 4].sum() / conf_all.sum()),
-                     ag_mapped_as=[float(x) for x in 100 * conf_all[:, 4] / conf_all[:, 4].sum()],
-                     ours_veg_pct=float(100 * c4[1:].sum() / n), mulc_veg_pct=float(100 * c4[:, 1:].sum() / n),
-                     ours_woody_pct=float(100 * c4[1:3].sum() / n), mulc_woody_pct=float(100 * c4[:, 1:3].sum() / n),
-                     ours_tree_pct=float(100 * c4[1].sum() / n), mulc_tree_pct=float(100 * c4[:, 1].sum() / n),
-                     ours_shrub_pct=float(100 * c4[2].sum() / n), mulc_shrub_pct=float(100 * c4[:, 2].sum() / n),
-                     ours_grass_pct=float(100 * c4[3].sum() / n), mulc_grass_pct=float(100 * c4[:, 3].sum() / n),
-                     veg_agreement_pct=float(100 * (c4[0, 0] + vv) / n),
-                     veg_users=float(100 * vv / c4[1:].sum()), veg_producers=float(100 * vv / c4[:, 1:].sum()),
-                     woody_users=float(100 * ww / c4[1:3].sum()), woody_producers=float(100 * ww / c4[:, 1:3].sum()),
-                     grass_users=float(100 * c4[3, 3] / c4[3].sum()), grass_producers=float(100 * c4[3, 3] / c4[:, 3].sum()),
-                     city_r_veg=float(np.corrcoef(mul.ours_veg_pct, mul.mulc_veg_pct)[0, 1]),
-                     city_r_woody=float(np.corrcoef(mul.ours_woody_pct, mul.mulc_woody_pct)[0, 1]),
-                     city_r_grass=float(np.corrcoef(mul.ours_grass_pct, mul.mulc_grass_pct)[0, 1]),
-                     r30_veg_median=float(mul.r30_veg.median()), r30_woody_median=float(mul.r30_woody.median()),
-                     conf=conf_all.tolist())
-    # reference-calibrated totals: ratio of reference to mapped area, bootstrap over cities
-    cal = {}
-    for nm, tot in (("veg", s.veg_km2), ("woody", s.tree_km2 + s.shrub_km2), ("grass", s.grass_km2)):
-        a_map = (mul[f"ours_{nm}_pct"] * mul.n_km2 / 100).values; a_ref = (mul[f"mulc_{nm}_pct"] * mul.n_km2 / 100).values
-        R = a_ref.sum() / a_map.sum(); bsr = []
-        for _ in range(5000):
-            i = rng.integers(0, len(mul), len(mul)); bsr.append(a_ref[i].sum() / a_map[i].sum())
-        lo, hi = np.percentile(bsr, 2.5), np.percentile(bsr, 97.5)
-        cal[nm] = dict(mapped_km2=float(tot), ratio=float(R), ratio_ci=[float(lo), float(hi)],
-                       calibrated_km2=float(R * tot), calibrated_ci=[float(lo * tot), float(hi * tot)])
-    H["calib"] = cal
 json.dump(H, open(T + "headline_numbers.json", "w"), indent=1, default=float)
 
 # =============================== FIGURES (Nature style, manuscript colours) ===============================
@@ -361,38 +292,5 @@ ax[1].set_xlabel("Mapped vegetation outside NLCD forest, shrub/scrub\nand grassl
 tag(ax[1], "b", f"n = {len(d)} cities", off=-20)
 save(fig, "figG_city_level")
 
-# Fig H: independent 1-m reference (EnviroAtlas MULC)
-if len(mul):
-    fig, ax = plt.subplots(1, 4, figsize=(W2, 50 * MM))
-    for axx, nm, lab, c, lt in ((ax[0], "veg", "All vegetation", GRADE["B"], "a"), (ax[1], "woody", "Tree + shrub", C_TREE, "b"), (ax[2], "grass", "Grass / herbaceous", C_GRASS, "c")):
-        xo, yo = f"ours_{nm}_pct", f"mulc_{nm}_pct"
-        axx.scatter(mul[xo], mul[yo], s=11, color=c, **EDGE)
-        mx = max(mul[xo].max(), mul[yo].max()) * 1.08
-        axx.plot([0, mx], [0, mx], color="black", lw=0.6, ls=(0, (4, 3))); axx.set_xlim(0, mx); axx.set_ylim(0, mx); axx.set_aspect("equal")
-        axx.set_xlabel("Cover, this study (%)"); axx.set_ylabel("Cover, EnviroAtlas 1 m (%)")
-        tag(axx, lt, f"{lab}, r = {np.corrcoef(mul[xo], mul[yo])[0, 1]:.2f}", off=-18)
-    cm = conf_all[:, :4] / conf_all[:, :4].sum(0, keepdims=True) * 100
-    ax[3].imshow(cm, cmap=SEQ_G, vmin=0, vmax=100)
-    nm = ["Not veg.", "Tree", "Shrub", "Grass"]
-    ax[3].set_xticks(range(4)); ax[3].set_xticklabels(nm); ax[3].set_yticks(range(4)); ax[3].set_yticklabels(nm)
-    ax[3].set_xlabel("EnviroAtlas 1-m class"); ax[3].set_ylabel("This study")
-    for i in range(4):
-        for j in range(4):
-            ax[3].text(j, i, f"{cm[i, j]:.0f}", ha="center", va="center", fontsize=6, color="white" if cm[i, j] > 60 else "black")
-    tag(ax[3], "d", "% of each EnviroAtlas class", off=-18)
-    for sp in ax[3].spines.values(): sp.set_visible(False)
-    ax[3].tick_params(length=0)
-    save(fig, "figH_enviroatlas_reference")
-# Fig H3: the three cover panels only
-if len(mul):
-    fig, ax = plt.subplots(1, 3, figsize=(W2 * 0.8, 52 * MM))
-    for axx, nm, lab, c, lt in ((ax[0], "veg", "All vegetation", GRADE["B"], "a"), (ax[1], "woody", "Tree + shrub", C_TREE, "b"), (ax[2], "grass", "Grass / herbaceous", C_GRASS, "c")):
-        xo, yo = f"ours_{nm}_pct", f"mulc_{nm}_pct"
-        axx.scatter(mul[xo], mul[yo], s=11, color=c, **EDGE)
-        mx = max(mul[xo].max(), mul[yo].max()) * 1.08
-        axx.plot([0, mx], [0, mx], color="black", lw=0.6, ls=(0, (4, 3))); axx.set_xlim(0, mx); axx.set_ylim(0, mx); axx.set_aspect("equal")
-        axx.set_xlabel("Cover, this study (%)"); axx.set_ylabel("Cover, EnviroAtlas 1 m (%)")
-        tag(axx, lt, f"{lab}, r = {np.corrcoef(mul[xo], mul[yo])[0, 1]:.2f}", off=-18)
-    save(fig, "figH3_enviroatlas_cover")
 print(json.dumps({k: v for k, v in H.items() if not isinstance(v, dict)}, indent=1, default=float)[:1500])
 print("font", FONT)

@@ -1,4 +1,4 @@
-"""HOLC gradients of residential greenspace exposure under different buffers, kernels and edge treatments (Supplementary Note 2; Supplementary Table 7)."""
+"""HOLC gradients of residential greenspace exposure under different buffers, kernels and edge treatments (Supplementary Note 2; Supplementary Table 6)."""
 import os, sys; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _HERE); import config
 import glob, json, warnings
 import numpy as np, pandas as pd

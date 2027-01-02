@@ -115,37 +115,22 @@ if "dates" in which:
 
 # ================================================================= misclassification (3.6)
 if "misc" in which:
-    S = pd.read_csv(TB + "enviroatlas_holc.csv"); EA = pd.read_csv(TB + "enviroatlas_city_grade.csv"); SW = pd.read_csv(TB + "misclassification_sweep.csv"); H = json.load(open(TB + "type_headline.json"))
-    H24 = pd.read_csv(E24 + "out/tables/table_holc_by_product.csv").set_index("product"); s = S.set_index(["cls", "source"])
-    fig, axs = plt.subplots(2, 3, figsize=(W2, 122 * MM)); ax = axs[0, 0]
+    SW = pd.read_csv(TB + "misclassification_sweep.csv")
+    H24 = pd.read_csv(E24 + "out/tables/table_holc_by_product.csv").set_index("product")
+    fig, axs = plt.subplots(1, 3, figsize=(W2, 66 * MM)); ax = axs[0]
     items = [("This study, tree", H24.loc["tree"], D_TREE, "-", C_TREE), ("This study, tree + shrub", H24.loc["woody"], "#8a8c2e", "-", "#B8BA4E"), ("Canopy height ≥ 3 m (Meta)", H24.loc["meta3"], "#5B7DB1", (0, (3, 1.5)), "white"), ("NLCD tree canopy cover", H24.loc["tcc"], "#d2596a", (0, (3, 1.5)), "white")]
     for lab, r, col, ls, mf in items:
         ax.plot(range(4), [r[f"mean_{g}"] for g in G], color=col, ls=ls, marker="o", ms=3.6, mfc=mf, mec=col, mew=0.7, lw=1.2, label=f"{lab} ({r.d_over_a:.2f})")
     ax.set_xticks(range(4)); ax.set_xticklabels(G); ax.set_xlabel("HOLC grade"); ax.set_ylabel("Cover (%)"); ax.set_ylim(0, 62); ax.legend(loc="upper right", labelspacing=0.3, title="Definition (grade D relative to A)"); tag(ax, "a", "Other definitions of tree cover, 212 cities")
-    ax = axs[0, 1]
-    for c, col, dcol, lab in (("woody", C_TREE, D_TREE, "Tree + shrub"), ("low", C_GRASS, D_GRASS, "Shrub + grass")):
-        ax.plot(range(4), [s.loc[(c, "ours"), f"mean_{g}"] for g in G], color=dcol, marker="o", ms=3.8, mfc=col, mec=dcol, mew=0.6, lw=1.2, label=f"{lab}, this study")
-        ax.plot(range(4), [s.loc[(c, "ea"), f"mean_{g}"] for g in G], color=dcol, marker="s", ms=3.6, mfc="white", mec=dcol, mew=0.7, lw=1.0, ls=(0, (3, 1.5)), label=f"{lab}, EnviroAtlas")
-    ax.set_xticks(range(4)); ax.set_xticklabels(G); ax.set_xlabel("HOLC grade"); ax.set_ylabel("Cover (%)"); ax.set_ylim(0, 72); ax.legend(loc="upper right", labelspacing=0.3); tag(ax, "b", "Independent 1-m reference, 44 cities")
-    ax = axs[0, 2]; wo = EA.pivot(index="city", columns="grade", values="ours_woody"); we = EA.pivot(index="city", columns="grade", values="ea_woody"); d = pd.concat([(wo.A - wo.D).rename("o"), (we.A - we.D).rename("e")], axis=1).dropna()
-    ax.scatter(d.e, d.o, s=11, facecolor=C_TREE, edgecolor=D_TREE, linewidth=0.4); lim = [min(d.min()) - 3, max(d.max()) + 3]; ax.plot(lim, lim, color=INK, lw=0.5, ls=(0, (3, 2))); ax.axhline(0, color=INK2, lw=0.3); ax.axvline(0, color=INK2, lw=0.3)
-    ax.set_xlim(lim); ax.set_ylim(lim); ax.set_box_aspect(1); ax.set_xlabel("Grade A minus grade D, EnviroAtlas (points)"); ax.set_ylabel("Grade A minus grade D, this study (points)"); tag(ax, "c", "Tree + shrub cover, by city")
-    ax.text(0.05, 0.95, f"r = {np.corrcoef(d.o, d.e)[0, 1]:.2f}\nn = {len(d)} cities", transform=ax.transAxes, va="top", fontsize=6)
-    # d: difference from the reference by grade
-    ax = axs[1, 0]; w = 0.36
-    for i, (c, col, dcol, lab) in enumerate((("woody", C_TREE, D_TREE, "Tree + shrub"), ("low", C_GRASS, D_GRASS, "Shrub + grass"))):
-        y = [s.loc[(c, "ours minus ea"), f"mean_{g}"] for g in G]; ax.bar(np.arange(4) + (i - 0.5) * w, y, w * 0.94, color=col, label=lab, **EDGE)
-        for xi, v in enumerate(y): ax.text(xi + (i - 0.5) * w, v - 0.25, f"{v:.1f}", ha="center", va="top", fontsize=6)
-    ax.axhline(0, color=INK, lw=0.5); ax.set_xticks(range(4)); ax.set_xticklabels(G); ax.set_xlabel("HOLC grade"); ax.set_ylabel("This study minus EnviroAtlas (points)"); ax.set_ylim(-9.5, 1.5); ax.legend(loc="upper right", ncol=2); tag(ax, "d", "Difference from the reference by grade")
-    # e, f: confusion sweeps (line = symmetric confusion, band = all asymmetric combinations up to that rate)
+    # b, c: confusion sweeps (line = symmetric confusion, band = all asymmetric combinations up to that rate)
     def sweep(ax, pair, cols):
         q = SW[SW.pair == pair]; xs = sorted(q.p.unique())
         for col, c, lab in cols:
             lo = [q[(q.p <= x) & (q.q <= x)][col].min() for x in xs]; hi = [q[(q.p <= x) & (q.q <= x)][col].max() for x in xs]; mid = [q[(q.p == x) & (q.q == x)][col].iloc[0] for x in xs]
             ax.fill_between(100 * np.array(xs), lo, hi, color=CC[c], alpha=0.45, lw=0); ax.plot(100 * np.array(xs), mid, color=DC[c], marker="o", ms=3.2, mfc=CC[c], mec=DC[c], mew=0.6, lw=1.1, label=lab)
         ax.axhline(1, color=INK, lw=0.5, ls=(0, (3, 2))); ax.set_ylim(0.35, 1.1); ax.set_xlim(-2, 52); ax.set_ylabel("Cover in grade D relative to grade A"); ax.legend(loc="upper left", ncol=2)
-    sweep(axs[1, 1], "tree-shrub", (("tree_d_over_a", "tree", "Trees"), ("shrub_d_over_a", "shrub", "Shrubs"))); axs[1, 1].set_xlabel("Share of each type that belongs to the other (%)"); tag(axs[1, 1], "e", "Confusion between trees and shrubs")
-    sweep(axs[1, 2], "shrub-grass", (("shrub_d_over_a", "shrub", "Shrubs"), ("grass_d_over_a", "grass", "Grass"))); axs[1, 2].set_xlabel("Share of each type that belongs to the other (%)"); tag(axs[1, 2], "f", "Confusion between shrubs and grass")
+    sweep(axs[1], "tree-shrub", (("tree_d_over_a", "tree", "Trees"), ("shrub_d_over_a", "shrub", "Shrubs"))); axs[1].set_xlabel("Share of each type that\nbelongs to the other (%)"); tag(axs[1], "b", "Confusion between trees and shrubs")
+    sweep(axs[2], "shrub-grass", (("shrub_d_over_a", "shrub", "Shrubs"), ("grass_d_over_a", "grass", "Grass"))); axs[2].set_xlabel("Share of each type that\nbelongs to the other (%)"); tag(axs[2], "c", "Confusion between shrubs and grass")
     save(fig, "fig36_a_misclassification")
 
 # ================================================================= other products (3.2)

@@ -1,4 +1,4 @@
-"""LaTeX rows of the 21-city air temperature table (Supplementary Table 13) -> out/tables/c34_reply_rows.tex"""
+"""LaTeX rows of the 21-city air temperature table (Supplementary Table 11) -> out/tables/c34_reply_rows.tex"""
 import os, sys; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _HERE); import config
 import json, numpy as np, pandas as pd
 E = config.WORK + 'out/tables/'

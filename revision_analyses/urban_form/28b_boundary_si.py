@@ -1,4 +1,4 @@
-"""Supplementary Fig. 32: tree cover by distance from HOLC boundaries."""
+"""Supplementary Fig. 31: tree cover by distance from HOLC boundaries."""
 import os, sys; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _HERE); import config
 import sys
 import numpy as np, pandas as pd

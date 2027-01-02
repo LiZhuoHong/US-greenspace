@@ -1,4 +1,4 @@
-"""Supplementary Fig. 31: exposure computed household by household against the block values; panel c uses the statistic of Fig. 2c."""
+"""Supplementary Fig. 30: exposure computed household by household against the block values; panel c uses the statistic of Fig. 2c."""
 import os, sys; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _HERE); import config
 import glob, sys
 import numpy as np, pandas as pd

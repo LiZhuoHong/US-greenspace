@@ -66,18 +66,8 @@ open(O + 'pooled.tex', 'w').write('\n'.join(r[:-1]) + '\n'); print(P.control.uni
 # ---- table: ground
 A = pd.read_csv(B + 'out/tables/ground_accuracy.csv'); r = []
 for _, x in A.iterrows():
-    if x.src == 'pa' and 'without' in x['product']: continue
-    r.append(' & '.join([{'aqs': 'EPA monitors', 'pa': 'PurpleAir sensors'}[x.src], {'V1 August 2022 x 0.1 (as analysed, rescaled)': 'Version 1, with the scale factor', 'V1 stored values without the scale factor': 'Version 1, stored values', 'V2 August 2022': 'Version 2'}[x['product']], {'monitors inside the 1-km cells of the 212 cities': 'In the grid cells of the study', 'all AQS sites of the conterminous US with at least 8 days': 'All sites, conterminous United States'}[x['sample']], format(int(x.n), ','), f(x.obs_mean), f(x.prod_mean), f(x.r), f(x.bias), f(x.rmse), f(x.between_r), f(x.within_r)]) + ' \\\\')
-open(O + 'ground_acc.tex', 'w').write('\n'.join(r) + '\n'); r = []
-S = pd.read_csv(B + 'out/tables/ground_specs.csv'); S = S[(S.term == 'tree') & (S.outcome == 'measured')]
-SPL = {'monitors and sensors weighted equally': 'Monitors and sensors weighted equally', 'monitors and sensors weighted equally, with covariates': '\\quad with covariates', 'cities weighted equally': 'Cities weighted equally', 'cities weighted equally, with covariates': '\\quad with covariates', 'city-by-city slopes, random-effects mean': 'Slopes estimated city by city, random-effects mean'}
-for src, sl in (('both', 'EPA monitors and PurpleAir sensors'), ('pa', 'PurpleAir sensors only')):
-    r.append('\\multicolumn{7}{l}{\\textit{%s}} \\\\' % sl)
-    for sp, lab in SPL.items():
-        x = S[(S.src == src) & (S.spec == sp)].set_index('radius'); r.append(' & '.join([lab, format(int(x.n[1000]), ','), '%d' % x.cities[1000]] + ['%s (%s to %s)' % (f(x.coef_per10pt[k], 2), f(x.lo[k], 2), f(x.hi[k], 2)) for k in (100, 250, 500, 1000)]) + ' \\\\')
-    r.append('\\addlinespace')
-open(O + 'ground_reg.tex', 'w').write('\n'.join(r[:-1]) + '\n')
-T2 = pd.read_csv(B + 'out/tables/ground_two_cities.csv'); r = []
-for _, x in T2[T2.radius.isin([100, 1000])].iterrows(): r.append(' & '.join([x.city.split('__')[0].replace('_', ' ') + ', CA', {100: '100~m', 1000: '1~km'}[x.radius], format(int(x.n), ','), f(x.r_tree_elev, 2), '%s (%s)' % (f(x.slope, 2), f(x.se, 2)), '%s (%s)' % (f(x.slope_elev, 2), f(x.se_elev, 2)), '%s (%s)' % (f(x.slope_product, 2), f(x.se_product, 2))]) + ' \\\\')
-open(O + 'ground_two.tex', 'w').write('\n'.join(r) + '\n')
+    r.append(' & '.join(['EPA monitors', {'V1 August 2022 x 0.1 (as analysed, rescaled)': 'Version 1, with the scale factor', 'V1 stored values without the scale factor': 'Version 1, stored values', 'V2 August 2022': 'Version 2'}[x['product']], {'monitors inside the 1-km cells of the 212 cities': 'In the grid cells of the study', 'all AQS sites of the conterminous US with at least 8 days': 'All sites, conterminous United States'}[x['sample']], format(int(x.n), ','), f(x.obs_mean), f(x.prod_mean), f(x.r), f(x.bias), f(x.rmse), f(x.between_r), f(x.within_r)]) + ' \\\\')
+open(O + 'ground_acc.tex', 'w').write('\n'.join(r) + '\n')
+x = pd.read_csv(B + 'out/tables/ground_specs.csv'); x = x[x.term == 'tree'].set_index('radius')
+open(O + 'ground_reg.tex', 'w').write(' & '.join(['EPA monitors', '%d' % x.n[1000], '%d' % x.cities[1000]] + ['%s (%s to %s)' % (f(x.coef_per10pt[k], 2), f(x.lo[k], 2), f(x.hi[k], 2)) for k in (100, 250, 500, 1000)]) + ' \\\\\n')
 for fn in sorted(os.listdir(O)): print('=====', fn); print(open(O + fn).read()[:1800])

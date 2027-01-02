@@ -1,4 +1,4 @@
-"""Supplementary Fig. 27: HOLC grade, urban form, income and education (tables of 27b_urban_form.py)."""
+"""Supplementary Fig. 26: HOLC grade, urban form, income and education (tables of 27b_urban_form.py)."""
 import os, sys; _HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _HERE); import config
 import sys
 import numpy as np, pandas as pd

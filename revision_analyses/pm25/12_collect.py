@@ -1,4 +1,4 @@
-"""Collects the per-city model results and writes the summary tables (Supplementary Note 8; Supplementary Tables 17-22).
+"""Collects the per-city model results and writes the summary tables (Supplementary Note 8; Supplementary Tables 15-20).
 Outputs: out/fits_all.csv, out/betas_all.csv, out/covs_all.csv, out/tables/model_*.csv"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import config
 import glob, os, numpy as np, pandas as pd
